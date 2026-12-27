@@ -1,0 +1,25 @@
+name: Rust quality checks
+on:
+  workflow_call:
+    inputs:
+      loopback:
+        description: Run the project's Python loopback suite
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked --workspace
+      - if: inputs.loopback
+        run: python3 tests/loopback.py
