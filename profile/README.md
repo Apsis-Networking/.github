@@ -1,6 +1,6 @@
 # Apsis Networking
 
-We build Rust tools for experiments with satellite and terrestrial networks.
+Rust tools for experiments with satellite and terrestrial networks.
 Use the propagation library to model a link, a routing daemon to exchange
 reachability, or a transport runner to measure what reaches the receiver.
 
